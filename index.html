@@ -9,9 +9,7 @@
 <link href="https://vjs.zencdn.net/8.23.4/video-js.css" rel="stylesheet">
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   font-family: Arial, sans-serif;
@@ -54,9 +52,7 @@ body {
   align-items: start;
 }
 
-.directions section {
-  min-width: 0;
-}
+.directions section { min-width: 0; }
 
 h2 {
   font-size: 17px;
@@ -151,9 +147,7 @@ h2 {
   background: #000;
 }
 
-.camera-player .vjs-tech {
-  object-fit: contain;
-}
+.camera-player .vjs-tech { object-fit: contain; }
 
 .camera-player .vjs-control-bar,
 .camera-player .vjs-big-play-button,
@@ -186,11 +180,7 @@ h2 {
   text-align: center;
 }
 
-/* Browser-window fullscreen overlay */
-
-body.camera-fullscreen-active {
-  overflow: hidden;
-}
+body.camera-fullscreen-active { overflow: hidden; }
 
 .board-frame.camera-fullscreen-fallback {
   position: fixed;
@@ -219,21 +209,15 @@ body.camera-fullscreen-active {
   flex: none;
 }
 
-.camera-fullscreen-fallback .camera-player {
-  object-fit: contain;
-}
+.camera-fullscreen-fallback .camera-player { object-fit: contain; }
 
 .camera-fullscreen-fallback .fullscreen-button {
   right: 12px;
   bottom: 12px;
 }
 
-/* Mobile layout */
-
 @media(max-width: 700px) {
-  body {
-    padding: 8px 14px 12px;
-  }
+  body { padding: 8px 14px 12px; }
 
   .route-header {
     display: flex;
@@ -244,7 +228,6 @@ body.camera-fullscreen-active {
   }
 
   .interstate-shield {
-    display: block;
     width: 40px;
     height: 40px;
   }
@@ -262,13 +245,8 @@ body.camera-fullscreen-active {
     white-space: nowrap;
   }
 
-  .sign {
-    margin-bottom: 10px;
-  }
-
-  .location {
-    font-size: 11px;
-  }
+  .sign { margin-bottom: 10px; }
+  .location { font-size: 11px; }
 
   .camera-heading {
     gap: 4px;
@@ -303,61 +281,39 @@ body.camera-fullscreen-active {
 </head>
 
 <body>
-
 <header class="route-header">
   <div class="shield-frame">
-    <img
-      class="interstate-shield"
-      src="i80-shield.webp"
-      alt="Interstate 80"
-    >
+    <img class="interstate-shield" src="i80-shield.webp" alt="Interstate 80">
   </div>
 </header>
 
 <div class="directions">
-
   <section>
     <h2>Scales</h2>
     <div id="scales"></div>
   </section>
-
 </div>
 
 <script src="https://vjs.zencdn.net/8.23.4/video.min.js"></script>
 
 <script>
-
-// ==========================================
-// CAMERA DATA
-// ==========================================
-
 const CAMERAS = [
-
   {
-    name: "Scale Hill",
+    name: "Hill",
     page: "hwy80attruckeescaleswb",
     stream: "https://wzmedia.dot.ca.gov/D3/80_Truckee_Scales_JEO_NEV80_WB.stream/playlist.m3u8"
   },
-
   {
-    name: "Scale",
+    name: "Scales",
     page: "hwy80attruckeescales",
     stream: "https://wzmedia.dot.ca.gov/D3/80_Truckee_Scales_NEV80_WB.stream/playlist.m3u8"
   }
-
 ];
-
-
-// ==========================================
-// CREATE CAMERA
-// ==========================================
 
 let cameraCounter = 0;
 
 function createCamera(camera) {
-
   cameraCounter++;
-
   const id = "camera-player-" + cameraCounter;
 
   const wrapper = document.createElement("div");
@@ -372,33 +328,16 @@ function createCamera(camera) {
   const title = document.createElement("a");
   title.className = "camera-title-link";
   title.textContent = camera.name;
-  title.href =
-    "https://cwwp2.dot.ca.gov/vm/loc/d3/" +
-    camera.page + ".htm";
+  title.href = "https://cwwp2.dot.ca.gov/vm/loc/d3/" + camera.page + ".htm";
   title.target = "_blank";
   title.rel = "noopener noreferrer";
-
   label.appendChild(title);
-
-  // FULLSCREEN BUTTON
-
-  const fullscreenButton = document.createElement("button");
-  fullscreenButton.className = "fullscreen-button";
-  fullscreenButton.type = "button";
-  fullscreenButton.textContent = "⛶";
-  fullscreenButton.title = "Fullscreen";
-  fullscreenButton.setAttribute(
-    "aria-label",
-    "Fullscreen " + camera.name + " camera"
-  );
 
   const board = document.createElement("div");
   board.className = "board-frame";
 
   const frame = document.createElement("div");
   frame.className = "camera-frame";
-
-  // VIDEO ELEMENT
 
   const video = document.createElement("video");
   video.id = id;
@@ -407,10 +346,7 @@ function createCamera(camera) {
   video.playsInline = true;
   video.autoplay = false;
   video.preload = "none";
-
   frame.appendChild(video);
-
-  // LOADING LABEL
 
   const loading = document.createElement("div");
   loading.className = "camera-loading";
@@ -418,122 +354,71 @@ function createCamera(camera) {
   const loadingBox = document.createElement("div");
   loadingBox.className = "camera-loading-box";
   loadingBox.textContent = "Loading...";
-
   loading.appendChild(loadingBox);
   frame.appendChild(loading);
 
-  board.appendChild(frame);
-
-  heading.append(label);
+  const fullscreenButton = document.createElement("button");
+  fullscreenButton.className = "fullscreen-button";
+  fullscreenButton.type = "button";
+  fullscreenButton.textContent = "⛶";
+  fullscreenButton.title = "Fullscreen";
+  fullscreenButton.setAttribute("aria-label", "Fullscreen " + camera.name + " camera");
   frame.appendChild(fullscreenButton);
+
+  board.appendChild(frame);
+  heading.appendChild(label);
   wrapper.append(heading, board);
-
-
-  // ========================================
-  // FULLSCREEN FUNCTIONALITY
-  // ========================================
 
   let fallbackFullscreen = false;
 
   function exitFallbackFullscreen() {
-
     board.classList.remove("camera-fullscreen-fallback");
     document.body.classList.remove("camera-fullscreen-active");
-
     fallbackFullscreen = false;
-
   }
 
   fullscreenButton.addEventListener("click", async () => {
-
     if (fallbackFullscreen) {
-
       exitFallbackFullscreen();
       return;
-
     }
-
-    // On mobile Safari, use the native video player.
 
     if (
       window.matchMedia("(max-width: 700px)").matches &&
       typeof video.webkitEnterFullscreen === "function"
     ) {
-
       try {
-
         video.webkitEnterFullscreen();
         return;
-
       } catch (error) {
-
-        console.warn(
-          camera.name + ": native video fullscreen unavailable.",
-          error
-        );
-
+        console.warn(camera.name + ": native fullscreen unavailable.", error);
       }
-
     }
-
-    // On other mobile browsers, use native video fullscreen.
 
     if (
       window.matchMedia("(max-width: 700px)").matches &&
       typeof video.requestFullscreen === "function"
     ) {
-
       try {
-
         await video.requestFullscreen();
         return;
-
       } catch (error) {
-
-        console.warn(
-          camera.name + ": native video fullscreen unavailable.",
-          error
-        );
-
+        console.warn(camera.name + ": native fullscreen unavailable.", error);
       }
-
     }
 
-    // Desktop and unsupported mobile browsers.
-
     fallbackFullscreen = true;
-
     board.classList.add("camera-fullscreen-fallback");
     document.body.classList.add("camera-fullscreen-active");
-
   });
 
   document.addEventListener("keydown", event => {
-
-    if (event.key === "Escape" && fallbackFullscreen) {
-      exitFallbackFullscreen();
-    }
-
+    if (event.key === "Escape" && fallbackFullscreen) exitFallbackFullscreen();
   });
 
   document.addEventListener("fullscreenchange", () => {
-
-    if (!document.fullscreenElement) {
-      fallbackFullscreen = false;
-    }
-
+    if (!document.fullscreenElement) fallbackFullscreen = false;
   });
-
-  video.addEventListener("webkitendfullscreen", () => {
-
-    // Native iPhone video player has closed.
-
-  });
-
-
-  // ========================================
-  // PLAYER STATE
-  // ========================================
 
   let player = null;
   let started = false;
@@ -550,44 +435,22 @@ function createCamera(camera) {
   const MAX_RETRIES = 5;
   const STARTUP_TIMEOUT = 10000;
 
-
   function showLoading() {
-
     loadingBox.textContent = "Loading...";
     loading.style.display = "flex";
-
-    if (player && !player.isDisposed()) {
-      player.el().style.opacity = "0";
-    }
-
+    if (player && !player.isDisposed()) player.el().style.opacity = "0";
     video.style.opacity = "0";
-
   }
 
-
-  // ========================================
-  // SHOW NO VIDEO AFTER TOO MANY FAILURES
-  // ========================================
-
   function showNoVideo(reason) {
-
     permanentlyFailed = true;
-
     clearTimeout(retryTimer);
     clearTimeout(startupTimer);
     clearInterval(progressTimer);
-
-    retryTimer = null;
-    startupTimer = null;
-    progressTimer = null;
-
+    retryTimer = startupTimer = progressTimer = null;
     videoVisible = false;
 
-    console.warn(
-      camera.name + ": showing No Video after " +
-      MAX_RETRIES + " retries.",
-      reason
-    );
+    console.warn(camera.name + ": showing No Video.", reason);
 
     if (player && !player.isDisposed()) {
       player.pause();
@@ -595,27 +458,12 @@ function createCamera(camera) {
     }
 
     video.style.opacity = "0";
-
     loadingBox.textContent = "No Video";
     loading.style.display = "flex";
-
   }
 
-
-  // ========================================
-  // SHOW VIDEO WHEN DATA IS AVAILABLE
-  // ========================================
-
   function checkVideoData() {
-
-    if (
-      !player ||
-      player.isDisposed() ||
-      videoVisible ||
-      permanentlyFailed
-    ) {
-      return;
-    }
+    if (!player || player.isDisposed() || videoVisible || permanentlyFailed) return;
 
     const element = player.el().querySelector("video");
 
@@ -625,255 +473,106 @@ function createCamera(camera) {
       element.videoWidth > 0 &&
       element.videoHeight > 0
     ) {
-
       videoVisible = true;
       hasPlayedSuccessfully = true;
-
       clearTimeout(startupTimer);
       startupTimer = null;
-
       loading.style.display = "none";
-
       player.el().style.opacity = "1";
       element.style.opacity = "1";
-
       retryCount = 0;
-
-      console.log(
-        camera.name + ": video data available",
-        element.videoWidth,
-        element.videoHeight
-      );
-
       startProgressWatchdog();
-
     }
-
   }
 
-
-  // ========================================
-  // CLEAR TIMERS
-  // ========================================
-
   function clearTimers() {
-
     clearTimeout(retryTimer);
     clearTimeout(startupTimer);
     clearInterval(progressTimer);
-
-    retryTimer = null;
-    startupTimer = null;
-    progressTimer = null;
-
+    retryTimer = startupTimer = progressTimer = null;
   }
 
-
-  // ========================================
-  // AUTOMATIC RETRY
-  // ========================================
-
   function scheduleRetry(reason) {
+    if (retryTimer || !player || player.isDisposed() || permanentlyFailed) return;
 
-    if (
-      retryTimer ||
-      !player ||
-      player.isDisposed() ||
-      permanentlyFailed
-    ) {
-      return;
-    }
-
-    console.warn(
-      camera.name + ": " + reason
-    );
-
+    console.warn(camera.name + ": " + reason);
     clearTimeout(startupTimer);
     clearInterval(progressTimer);
-
-    startupTimer = null;
-    progressTimer = null;
-
+    startupTimer = progressTimer = null;
     videoVisible = false;
 
-    if (!hasPlayedSuccessfully) {
-      showNoVideo(reason);
-      return;
-    }
-
-    if (retryCount >= MAX_RETRIES) {
+    if (!hasPlayedSuccessfully || retryCount >= MAX_RETRIES) {
       showNoVideo(reason);
       return;
     }
 
     showLoading();
 
-    const delay = Math.min(
-      2000 * Math.pow(2, retryCount),
-      30000
-    );
-
+    const delay = Math.min(2000 * Math.pow(2, retryCount), 30000);
     retryCount++;
 
-    console.warn(
-      camera.name + ": retry " +
-      retryCount + " of " + MAX_RETRIES +
-      " in " + delay + "ms"
-    );
-
     retryTimer = setTimeout(() => {
-
       retryTimer = null;
-
-      if (permanentlyFailed) return;
-
-      startAttempt();
-
+      if (!permanentlyFailed) startAttempt();
     }, delay);
-
   }
 
-
-  // ========================================
-  // PLAYBACK WATCHDOG
-  // ========================================
-
   function startProgressWatchdog() {
-
     clearInterval(progressTimer);
-
     lastProgress = player.currentTime();
     lastProgressTime = Date.now();
 
     progressTimer = setInterval(() => {
-
-      if (
-        !player ||
-        player.isDisposed() ||
-        player.paused() ||
-        permanentlyFailed
-      ) {
-        return;
-      }
+      if (!player || player.isDisposed() || player.paused() || permanentlyFailed) return;
 
       const current = player.currentTime();
 
       if (current > lastProgress + 0.05) {
-
         lastProgress = current;
         lastProgressTime = Date.now();
-
-      } else if (
-        Date.now() - lastProgressTime > 35000
-      ) {
-
-        scheduleRetry(
-          "Playback stopped advancing"
-        );
-
+      } else if (Date.now() - lastProgressTime > 35000) {
+        scheduleRetry("Playback stopped advancing");
       }
-
     }, 5000);
-
   }
-
-
-  // ========================================
-  // STARTUP TIMEOUT
-  // ========================================
 
   function startStartupTimeout() {
-
     clearTimeout(startupTimer);
-
     startupTimer = setTimeout(() => {
-
       if (!videoVisible && !permanentlyFailed) {
-
         if (!hasPlayedSuccessfully) {
-
-          showNoVideo(
-            "No video data received within 10 seconds"
-          );
-
+          showNoVideo("No video data received within 10 seconds");
         } else {
-
-          scheduleRetry(
-            "No video data received during recovery attempt"
-          );
-
+          scheduleRetry("No video data received during recovery attempt");
         }
-
       }
-
     }, STARTUP_TIMEOUT);
-
   }
 
-
-  // ========================================
-  // START STREAM
-  // ========================================
-
   function startAttempt() {
-
-    if (
-      !player ||
-      player.isDisposed() ||
-      permanentlyFailed
-    ) {
-      return;
-    }
+    if (!player || player.isDisposed() || permanentlyFailed) return;
 
     clearTimers();
-
     videoVisible = false;
     showLoading();
-
     startStartupTimeout();
 
-    player.src({
-      src: camera.stream,
-      type: "application/x-mpegURL"
-    });
-
+    player.src({ src: camera.stream, type: "application/x-mpegURL" });
     player.load();
 
     const promise = player.play();
-
-    if (
-      promise &&
-      typeof promise.catch === "function"
-    ) {
-
+    if (promise && typeof promise.catch === "function") {
       promise.catch(error => {
-
-        console.warn(
-          camera.name + " playback request:",
-          error
-        );
-
-        scheduleRetry(
-          error.message || "Playback request failed"
-        );
-
+        console.warn(camera.name + " playback request:", error);
+        scheduleRetry(error.message || "Playback request failed");
       });
-
     }
-
   }
 
-
-  // ========================================
-  // INITIALIZE VIDEO.JS
-  // ========================================
-
   function initializePlayer() {
-
     if (player) return;
 
     player = videojs(id, {
-
       controls: false,
       autoplay: false,
       muted: true,
@@ -881,10 +580,8 @@ function createCamera(camera) {
       liveui: false,
       fluid: false,
       fill: true,
-
       controlBar: false,
       bigPlayButton: false,
-
       html5: {
         vhs: {
           overrideNative: true,
@@ -892,125 +589,58 @@ function createCamera(camera) {
           smoothQualityChange: false,
           handlePartialData: true
         },
-
         nativeAudioTracks: false,
         nativeVideoTracks: false
       }
-
     });
 
     player.el().style.opacity = "0";
-
     player.on("loadeddata", checkVideoData);
     player.on("canplay", checkVideoData);
     player.on("playing", checkVideoData);
     player.on("timeupdate", checkVideoData);
 
-    player.on("waiting", () => {
-      console.log(camera.name + ": buffering");
-    });
-
-    player.on("stalled", () => {
-      console.warn(camera.name + ": stream stalled");
-    });
-
     player.on("error", () => {
-
-      if (
-        !player ||
-        player.isDisposed() ||
-        permanentlyFailed
-      ) {
-        return;
-      }
-
+      if (!player || player.isDisposed() || permanentlyFailed) return;
       const error = player.error();
-
-      console.error(
-        camera.name + " video error:",
-        error
-      );
-
-      scheduleRetry(
-        error?.message || "Video.js playback error"
-      );
-
+      console.error(camera.name + " video error:", error);
+      scheduleRetry(error?.message || "Video.js playback error");
     });
 
     startAttempt();
-
   }
 
-
-  // ========================================
-  // LAZY LOADING
-  // ========================================
-
   if ("IntersectionObserver" in window) {
-
-    const observer = new IntersectionObserver(
-      entries => {
-
-        entries.forEach(entry => {
-
-          if (entry.isIntersecting && !started) {
-
-            started = true;
-            observer.unobserve(wrapper);
-            initializePlayer();
-
-          }
-
-        });
-
-      },
-      {
-        rootMargin: "200px 0px",
-        threshold: 0.01
-      }
-    );
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !started) {
+          started = true;
+          observer.unobserve(wrapper);
+          initializePlayer();
+        }
+      });
+    }, { rootMargin: "200px 0px", threshold: 0.01 });
 
     observer.observe(wrapper);
-
   } else {
-
     started = true;
     initializePlayer();
-
   }
 
   return wrapper;
-
 }
 
-
-// ==========================================
-// RENDER CAMERAS
-// ==========================================
-
 function renderCameras() {
-
   const scales = document.getElementById("scales");
 
   CAMERAS.forEach(camera => {
     scales.appendChild(createCamera(camera));
   });
 
-  console.log(
-    "Rendered " + CAMERAS.length +
-    " camera displays."
-  );
-
+  console.log("Rendered " + CAMERAS.length + " camera displays.");
 }
 
-
-// ==========================================
-// INITIALIZE
-// ==========================================
-
 renderCameras();
-
 </script>
-
 </body>
 </html>
